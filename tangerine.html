@@ -1251,29 +1251,27 @@ function createFlowerRain() {
   }
 }
 
-enterButton.addEventListener('click', async () => {
-  // Evita que se pulse varias veces.
+
+enterButton.addEventListener('click', () => {
   if (enterButton.disabled) return;
 
   enterButton.disabled = true;
   enterButton.textContent = 'PREPARATE... ♡';
 
-  // Inicia la música aprovechando el toque de la usuaria.
-  try {
-    await music.play();
+  // Iniciar la música sin esperar a que cargue.
+  music.play().then(() => {
     musicStarted = true;
     musicToggle.textContent = 'Pausar música ♡';
     record.classList.add('playing');
-  } catch (error) {
-    console.log('No se pudo iniciar la música:', error);
+  }).catch(error => {
+    console.log('El navegador no pudo reproducir la canción:', error);
     musicToggle.textContent = 'Reproducir música ♡';
-  }
+  });
 
-  // Comienza la lluvia de flores.
+  // La animación comienza inmediatamente.
   createFlowerRain();
-  gate.classList.add('celebrating');
 
-  // Espera a que termine la lluvia antes de revelar el sitio.
+  // Después de 3.5 segundos se revela el contenido.
   setTimeout(() => {
     document.body.classList.remove('locked');
     gate.classList.add('ending');
