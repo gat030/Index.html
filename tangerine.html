@@ -672,7 +672,10 @@ footer {
 </head>
 
 <body>
-
+<audio id="musica-fondo" autoplay loop>
+    <source src="assets/music/tangerine.mp3" type="audio/mpeg">
+    Tu navegador no puede reproducir este audio.
+</audio>
 <div class="grain"></div>
 
 <!-- NAVEGACIÓN -->
@@ -1187,6 +1190,16 @@ document.querySelectorAll('.reveal').forEach(el => {
 });
 
 </script>
+<script>
+    const musica = document.getElementById("musica-fondo");
 
+    musica.volume = 0.35;
+
+    window.addEventListener("load", () => {
+        musica.play().catch(() => {
+            console.log("El navegador bloqueó la reproducción automática.");
+        });
+    });
+</script>
 </body>
 </html>
