@@ -21,13 +21,9 @@
   --soft: #fff3f4;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -37,13 +33,238 @@ body {
   overflow-x: hidden;
 }
 
-button, a {
-  font: inherit;
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+  touch-action: none;
 }
 
-a {
-  color: inherit;
+body.locked > :not(#gate) {
+  visibility: hidden;
 }
+
+button, a { font: inherit; }
+a { color: inherit; }
+
+/* ==================================
+   PANTALLA DE ENTRADA TANGERINE
+================================== */
+
+#gate {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, #fff 0%, #fff9f8 48%, #f4dce5 100%);
+  transition: opacity 1s ease, visibility 1s ease;
+  overscroll-behavior: contain;
+}
+
+#gate.ending {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gate-content {
+  position: relative;
+  z-index: 3;
+  width: min(90%, 650px);
+  text-align: center;
+  padding: 35px 15px;
+  animation: gateAppear 1.5s ease both;
+}
+
+@keyframes gateAppear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gate-eyebrow {
+  color: var(--gold);
+  font-size: .7rem;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.gate-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(3.8rem, 13vw, 7.5rem);
+  letter-spacing: .12em;
+  line-height: 1;
+  color: #b87b8d;
+  margin: 20px 0 5px;
+  text-shadow: 0 5px 25px #d99caf33;
+}
+
+.gate-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  color: var(--gold);
+  margin: 15px 0;
+}
+
+.gate-description {
+  color: #866d78;
+  font-size: .95rem;
+  line-height: 1.9;
+  max-width: 390px;
+  margin: 15px auto 30px;
+}
+
+.gate-button {
+  position: relative;
+  border: 1px solid #bd9656;
+  background: linear-gradient(135deg, #c27d97, #a96883);
+  color: white;
+  border-radius: 50px;
+  padding: 17px 30px;
+  font-size: .77rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  box-shadow: 0 10px 30px #a9688340;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.gate-button:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 15px 35px #a9688355;
+}
+
+.gate-button:disabled {
+  cursor: default;
+  opacity: .7;
+  transform: scale(.95);
+}
+
+.gate-bottom {
+  color: #b18b98;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  margin-top: 25px;
+}
+
+/* Flores decorativas de la portada */
+
+.flower-corner {
+  position: absolute;
+  z-index: 2;
+  width: clamp(120px, 24vw, 260px);
+  height: clamp(150px, 28vw, 290px);
+  pointer-events: none;
+}
+
+.flower-corner.left {
+  left: -15px;
+  top: -10px;
+}
+
+.flower-corner.right {
+  right: -15px;
+  bottom: -10px;
+  transform: rotate(180deg);
+}
+
+.orchid {
+  position: absolute;
+  width: 75px;
+  height: 75px;
+  filter: drop-shadow(0 5px 8px #9b647022);
+}
+
+.orchid:nth-child(1) { top: 5%; left: 8%; transform: rotate(-20deg) scale(1.1); }
+.orchid:nth-child(2) { top: 40%; left: 35%; transform: rotate(20deg) scale(.8); }
+.orchid:nth-child(3) { top: 65%; left: 3%; transform: rotate(40deg) scale(.65); }
+
+.orchid i {
+  position: absolute;
+  width: 30px;
+  height: 39px;
+  left: 22px;
+  top: 3px;
+  background: linear-gradient(145deg, #fff, #f1c5d4 75%, #d991ad);
+  border: 1px solid #e9b8ca;
+  border-radius: 70% 70% 45% 45%;
+  transform-origin: 50% 35px;
+}
+
+.orchid i:nth-child(1) { transform: rotate(0deg); }
+.orchid i:nth-child(2) { transform: rotate(72deg); }
+.orchid i:nth-child(3) { transform: rotate(144deg); }
+.orchid i:nth-child(4) { transform: rotate(216deg); }
+.orchid i:nth-child(5) { transform: rotate(288deg); }
+
+.orchid b {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  left: 28px;
+  top: 27px;
+  background: radial-gradient(circle, #bd9656 0 18%, #e9b36d 25%, #d68ca8 75%);
+  z-index: 2;
+}
+
+.gate-frame {
+  position: absolute;
+  inset: 22px;
+  border: 1px solid #bd965655;
+  border-radius: 45% 45% 42% 42%;
+  pointer-events: none;
+}
+
+.gate-frame:before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #bd965522;
+  border-radius: inherit;
+}
+
+/* Lluvia de flores */
+
+.flower-rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.falling-flower {
+  position: absolute;
+  top: -70px;
+  left: var(--left);
+  font-size: var(--size);
+  color: var(--flower-color);
+  opacity: 0;
+  animation: flowerFall var(--duration) var(--delay) linear forwards;
+  filter: drop-shadow(0 3px 5px #a96f8330);
+}
+
+@keyframes flowerFall {
+  0% {
+    transform: translate3d(0, -60px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: .95; }
+  85% { opacity: .9; }
+  100% {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(var(--rotation));
+    opacity: 0;
+  }
+}
+
+/* ==================================
+   RESTO DEL SITIO
+================================== */
 
 .grain {
   position: fixed;
@@ -87,14 +308,8 @@ nav {
   text-transform: uppercase;
 }
 
-.navlinks a {
-  text-decoration: none;
-  opacity: .75;
-}
-
-.navlinks a:hover {
-  color: var(--rose);
-}
+.navlinks a { text-decoration: none; opacity: .75; }
+.navlinks a:hover { color: var(--rose); }
 
 .menu {
   display: none;
@@ -104,7 +319,7 @@ nav {
   font-size: 1.4rem;
 }
 
-/* PORTADA */
+/* PORTADA ORIGINAL */
 
 .hero {
   min-height: 100svh;
@@ -114,16 +329,10 @@ nav {
   padding: 110px 22px 70px;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(
-    ellipse at 50% 45%,
-    #fff 0%,
-    #fff8f5 40%,
-    #f6e0e7 100%
-  );
+  background: radial-gradient(ellipse at 50% 45%, #fff 0%, #fff8f5 40%, #f6e0e7 100%);
 }
 
-.hero:before,
-.hero:after {
+.hero:before, .hero:after {
   content: "";
   position: absolute;
   border: 1px solid #bd965655;
@@ -140,11 +349,7 @@ nav {
   border-color: #bd965522;
 }
 
-.hero-inner {
-  position: relative;
-  z-index: 1;
-  max-width: 780px;
-}
+.hero-inner { position: relative; z-index: 1; max-width: 780px; }
 
 .eyebrow {
   font-size: .72rem;
@@ -196,11 +401,7 @@ h1 {
   background: #fff9;
 }
 
-.cta:hover {
-  background: var(--gold);
-  color: white;
-  transform: translateY(-3px);
-}
+.cta:hover { background: var(--gold); color: white; transform: translateY(-3px); }
 
 .tangerine {
   position: absolute;
@@ -209,34 +410,16 @@ h1 {
   filter: saturate(.7);
 }
 
-.t1 {
-  left: 9%;
-  top: 23%;
-  transform: rotate(-25deg);
-}
+.t1 { left: 9%; top: 23%; transform: rotate(-25deg); }
+.t2 { right: 10%; bottom: 18%; transform: rotate(20deg); }
 
-.t2 {
-  right: 10%;
-  bottom: 18%;
-  transform: rotate(20deg);
-}
+/* SECCIONES */
 
-/* SECCIONES GENERALES */
+section { padding: 100px 22px; scroll-margin-top: 70px; }
 
-section {
-  padding: 100px 22px;
-  scroll-margin-top: 70px;
-}
+.wrap { width: min(1050px, 100%); margin: auto; }
 
-.wrap {
-  width: min(1050px, 100%);
-  margin: auto;
-}
-
-.section-head {
-  text-align: center;
-  margin-bottom: 48px;
-}
+.section-head { text-align: center; margin-bottom: 48px; }
 
 .kicker {
   font-size: .68rem;
@@ -278,8 +461,7 @@ h2 {
   box-shadow: 0 14px 40px #9b6b7410;
 }
 
-.note h3,
-.memory h3 {
+.note h3, .memory h3 {
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.8rem;
   font-weight: 500;
@@ -287,11 +469,7 @@ h2 {
   margin: 0 0 12px;
 }
 
-.note p {
-  line-height: 1.9;
-  margin: 0;
-  color: #765f69;
-}
+.note p { line-height: 1.9; margin: 0; color: #765f69; }
 
 .photo {
   min-height: 300px;
@@ -315,12 +493,7 @@ h2 {
   border-radius: 50%;
 }
 
-.placeholder {
-  position: relative;
-  max-width: 240px;
-  color: #926f7c;
-  line-height: 1.6;
-}
+.placeholder { position: relative; max-width: 240px; color: #926f7c; line-height: 1.6; }
 
 .photo small {
   display: block;
@@ -333,11 +506,7 @@ h2 {
 
 /* HISTORIA */
 
-.timeline {
-  max-width: 760px;
-  margin: auto;
-  position: relative;
-}
+.timeline { max-width: 760px; margin: auto; position: relative; }
 
 .timeline:before {
   content: "";
@@ -346,21 +515,11 @@ h2 {
   top: 8px;
   bottom: 8px;
   width: 1px;
-  background: linear-gradient(
-    var(--pink2),
-    var(--gold),
-    var(--pink2)
-  );
+  background: linear-gradient(var(--pink2), var(--gold), var(--pink2));
 }
 
-.event {
-  position: relative;
-  padding: 0 0 35px 65px;
-}
-
-.event:last-child {
-  padding-bottom: 0;
-}
+.event { position: relative; padding: 0 0 35px 65px; }
+.event:last-child { padding-bottom: 0; }
 
 .dot {
   position: absolute;
@@ -390,28 +549,13 @@ h2 {
   color: #a96f83;
 }
 
-.event p {
-  line-height: 1.8;
-  color: #765f69;
-  margin: 0;
-}
+.event p { line-height: 1.8; color: #765f69; margin: 0; }
 
-.soft {
-  background: linear-gradient(
-    180deg,
-    #fff8f6,
-    #f9eaf0 50%,
-    #fff8f6
-  );
-}
+.soft { background: linear-gradient(180deg, #fff8f6, #f9eaf0 50%, #fff8f6); }
 
 /* RECUERDOS */
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 
 .memory {
   background: #fffdfb;
@@ -422,17 +566,9 @@ h2 {
   box-shadow: 0 10px 30px #9b6b740c;
 }
 
-.memory .emoji {
-  font-size: 1.8rem;
-  margin-bottom: 14px;
-}
+.memory .emoji { font-size: 1.8rem; margin-bottom: 14px; }
 
-.memory p {
-  margin: 0;
-  color: #806c73;
-  line-height: 1.75;
-  font-size: .93rem;
-}
+.memory p { margin: 0; color: #806c73; line-height: 1.75; font-size: .93rem; }
 
 /* CANCIÓN */
 
@@ -451,11 +587,7 @@ h2 {
   height: 125px;
   border-radius: 50%;
   margin: 0 auto 22px;
-  background: repeating-radial-gradient(
-    circle,
-    #3d3038 0 2px,
-    #51434a 3px 5px
-  );
+  background: repeating-radial-gradient(circle, #3d3038 0 2px, #51434a 3px 5px);
   display: grid;
   place-items: center;
   box-shadow: 0 12px 25px #50333a30;
@@ -472,6 +604,10 @@ h2 {
   font-size: 1.1rem;
 }
 
+.record.playing { animation: spin 5s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
 .music-card h3 {
   font-family: 'Cormorant Garamond', serif;
   font-size: 2rem;
@@ -480,14 +616,12 @@ h2 {
   color: #9f687c;
 }
 
-.music-card p {
-  line-height: 1.8;
-  color: #765f69;
-}
+.music-card p { line-height: 1.8; color: #765f69; }
 
 .music-link {
   display: inline-block;
   margin-top: 10px;
+  border: 0;
   border-radius: 40px;
   padding: 12px 20px;
   background: #a96f83;
@@ -495,24 +629,20 @@ h2 {
   text-decoration: none;
   font-size: .8rem;
   letter-spacing: .06em;
+  cursor: pointer;
+  transition: .25s;
 }
+
+.music-link:hover { background: #8f586e; transform: translateY(-2px); }
 
 /* GALERÍA */
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 
-.gallery .photo {
-  min-height: 250px;
-}
+.gallery .photo { min-height: 250px; }
 
 .gallery .photo:nth-child(2),
-.gallery .photo:nth-child(5) {
-  transform: translateY(22px);
-}
+.gallery .photo:nth-child(5) { transform: translateY(22px); }
 
 /* CARTA */
 
@@ -561,17 +691,11 @@ h2 {
 /* FINAL */
 
 .final {
-  background: radial-gradient(
-    ellipse at center,
-    #fff 0%,
-    #f7e3e9 70%
-  );
+  background: radial-gradient(ellipse at center, #fff 0%, #f7e3e9 70%);
   text-align: center;
 }
 
-.final h2 {
-  font-size: clamp(3rem, 8vw, 5.5rem);
-}
+.final h2 { font-size: clamp(3rem, 8vw, 5.5rem); }
 
 .final .big {
   font-family: 'Great Vibes', cursive;
@@ -595,10 +719,7 @@ footer {
   transition: opacity .8s ease, transform .8s ease;
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.reveal.visible { opacity: 1; transform: translateY(0); }
 
 /* RESPONSIVE */
 
@@ -616,74 +737,96 @@ footer {
     box-shadow: 0 10px 30px #0001;
   }
 
-  .navlinks.open {
-    display: flex;
-  }
-
-  .menu {
-    display: block;
-  }
-
-  .intro-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .cards {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .gallery {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .gallery .photo {
-    min-height: 190px;
-  }
+  .navlinks.open { display: flex; }
+  .menu { display: block; }
+  .intro-grid { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery .photo { min-height: 190px; }
 
   .gallery .photo:nth-child(2),
-  .gallery .photo:nth-child(5) {
-    transform: none;
-  }
+  .gallery .photo:nth-child(5) { transform: none; }
 
-  .hero:before {
-    width: 90vw;
-  }
+  .hero:before { width: 90vw; }
 }
 
 @media(max-width: 460px) {
-  .cards {
-    grid-template-columns: 1fr;
-  }
+  .cards { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery .photo { min-height: 160px; padding: 12px; }
+  .gallery .placeholder { font-size: .8rem; }
 
-  .gallery {
-    grid-template-columns: 1fr 1fr;
-  }
+  .flower-corner.left { left: -38px; top: -20px; }
+  .flower-corner.right { right: -38px; bottom: -20px; }
+  .orchid { transform: scale(.75); }
+  .gate-frame { inset: 12px; }
+  .gate-content { padding: 25px 10px; }
+}
 
-  .gallery .photo {
-    min-height: 160px;
-    padding: 12px;
-  }
-
-  .gallery .placeholder {
-    font-size: .8rem;
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
 </head>
 
-<body>
-<audio id="musica-fondo" autoplay loop preload="auto">
-    <source src="tangerine.mp3" type="audio/mpeg">
+<body class="locked">
+
+<!-- PANTALLA DE ENTRADA -->
+<div id="gate">
+
+  <div class="gate-frame"></div>
+
+  <div class="flower-corner left" aria-hidden="true">
+    <div class="orchid"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="orchid"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="orchid"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+  </div>
+
+  <div class="flower-corner right" aria-hidden="true">
+    <div class="orchid"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="orchid"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="orchid"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+  </div>
+
+  <div class="gate-content">
+    <div class="gate-eyebrow">Un pequeño universo hecho para vos</div>
+
+    <div class="gate-title">TANGERINE</div>
+
+    <div class="gate-script">Para mi Ligia, mi moi.</div>
+
+    <p class="gate-description">
+      Hay un pequeño mundo que preparé especialmente para vos.
+      Pero primero, vas a tener que entrar.
+    </p>
+
+    <button class="gate-button" id="enterButton">
+      APRÉTAME SI TIENES OVARIOS
+    </button>
+
+    <div class="gate-bottom">Con cariño, para vos. ♡</div>
+  </div>
+
+  <div class="flower-rain" id="flowerRain"></div>
+</div>
+
+<!-- MÚSICA DE FONDO -->
+<audio id="musica-fondo" loop preload="auto">
+  <source src="tangerine.mp3" type="audio/mpeg">
+  Tu navegador no puede reproducir este audio.
 </audio>
+
 <div class="grain"></div>
 
 <!-- NAVEGACIÓN -->
 <nav>
   <a class="brand" href="#inicio">TANGERINE</a>
 
-  <button class="menu" id="menuBtn" aria-label="Abrir menú">
-    ☰
-  </button>
+  <button class="menu" id="menuBtn" aria-label="Abrir menú">☰</button>
 
   <div class="navlinks" id="navlinks">
     <a href="#historia">Nuestra historia</a>
@@ -695,21 +838,13 @@ footer {
 
 <!-- PORTADA -->
 <header class="hero" id="inicio">
-
   <span class="tangerine t1">✿</span>
   <span class="tangerine t2">✧</span>
 
   <div class="hero-inner">
-
-    <div class="eyebrow">
-      Un pequeño universo hecho para vos
-    </div>
-
+    <div class="eyebrow">Un pequeño universo hecho para vos</div>
     <h1>TANGERINE</h1>
-
-    <div class="hero-script">
-      Para mi Ligia, mi moi.
-    </div>
+    <div class="hero-script">Para mi Ligia, mi moi.</div>
 
     <p>
       Hay palabras que pasan desapercibidas para el mundo,
@@ -720,19 +855,14 @@ footer {
     <a class="cta" href="#bienvenida">
       Entrar a nuestro mundo <span>♡</span>
     </a>
-
   </div>
 </header>
 
 <!-- BIENVENIDA -->
 <section id="bienvenida">
-
   <div class="wrap intro-grid reveal">
-
     <div class="note">
-
       <div class="kicker">Antes de comenzar</div>
-
       <h3>Hola, mi amor.</h3>
 
       <p>
@@ -749,7 +879,6 @@ footer {
         importante y acompañada. Porque eso es lo que
         deseo que nunca olvidés.
       </p>
-
     </div>
 
     <div class="photo">
@@ -759,19 +888,14 @@ footer {
         Reemplazá este espacio con una fotografía de ustedes.
       </div>
     </div>
-
   </div>
 </section>
 
 <!-- HISTORIA -->
 <section id="historia" class="soft">
-
   <div class="wrap">
-
     <div class="section-head reveal">
-
       <div class="kicker">Capítulo uno</div>
-
       <h2>Todo lo que nos trajo hasta aquí</h2>
 
       <p>
@@ -779,11 +903,9 @@ footer {
         novios. Ya había risas, juegos y momentos que,
         sin saberlo, nos estaban acercando.
       </p>
-
     </div>
 
     <div class="timeline">
-
       <article class="event reveal">
         <span class="dot"></span>
         <time>Antes de nosotros</time>
@@ -842,31 +964,23 @@ footer {
           por convertir en recuerdos.
         </p>
       </article>
-
     </div>
   </div>
 </section>
 
 <!-- PEQUEÑOS DETALLES -->
 <section id="pequenas-cosas">
-
   <div class="wrap">
-
     <div class="section-head reveal">
-
       <div class="kicker">Capítulo dos</div>
-
       <h2>Las pequeñas cosas que son tan vos</h2>
-
       <p>
         Porque quererte también es prestar atención
         a esos detalles que te hacen ser Ligia.
       </p>
-
     </div>
 
     <div class="cards">
-
       <article class="memory reveal">
         <div class="emoji">🍝</div>
         <h3>La chef del espagueti</h3>
@@ -956,37 +1070,28 @@ footer {
           las cosas con tanta intensidad.
         </p>
       </article>
-
     </div>
   </div>
 </section>
 
 <!-- CANCIÓN -->
 <section id="cancion" class="soft">
-
   <div class="wrap">
-
     <div class="section-head reveal">
-
       <div class="kicker">Capítulo tres</div>
-
       <h2>Una canción, nosotros</h2>
-
       <p>
         Hay canciones que, después de asociarlas con alguien,
         ya nunca vuelven a sentirse igual.
       </p>
-
     </div>
 
     <div class="music-card reveal">
-
-      <div class="record">
+      <div class="record" id="record">
         <span>♫</span>
       </div>
 
       <h3>Te quiero tanto</h3>
-
       <p>Kevin Kaarl</p>
 
       <p>
@@ -995,109 +1100,68 @@ footer {
         alguien que te elige, te apoya y te quiere muchísimo.
       </p>
 
-      <a
-        class="music-link"
-        href="https://www.youtube.com/results?search_query=Kevin+Kaarl+Te+quiero+tanto"
-        target="_blank"
-        rel="noopener"
-      >
-        Escuchar nuestra canción ↗
-      </a>
+      <button class="music-link" id="musicToggle" type="button">
+        Pausar música ♡
+      </button>
 
       <p style="font-size:.75rem;margin-top:15px">
-        Se abrirá una búsqueda para que elijas la versión oficial disponible.
+        Nuestra canción, sonando de fondo.
       </p>
-
     </div>
   </div>
 </section>
 
 <!-- GALERÍA -->
 <section id="galeria">
-
   <div class="wrap">
-
     <div class="section-head reveal">
-
       <div class="kicker">Capítulo cuatro</div>
-
       <h2>Pedacitos de nosotros</h2>
-
       <p>
         Hay miradas que dicen más que mil palabras.
         Esta galería está esperando nuestros recuerdos favoritos.
       </p>
-
     </div>
 
     <div class="gallery">
-
       <div class="photo">
-        <div class="placeholder">
-          <small>Recuerdo 01</small>
-          📷<br>Una foto de ustedes
-        </div>
+        <div class="placeholder"><small>Recuerdo 01</small>📷<br>Una foto de ustedes</div>
       </div>
 
       <div class="photo">
-        <div class="placeholder">
-          <small>Recuerdo 02</small>
-          📷<br>Una salida especial
-        </div>
+        <div class="placeholder"><small>Recuerdo 02</small>📷<br>Una salida especial</div>
       </div>
 
       <div class="photo">
-        <div class="placeholder">
-          <small>Recuerdo 03</small>
-          📷<br>Una selfie favorita
-        </div>
+        <div class="placeholder"><small>Recuerdo 03</small>📷<br>Una selfie favorita</div>
       </div>
 
       <div class="photo">
-        <div class="placeholder">
-          <small>Recuerdo 04</small>
-          📷<br>Una captura o videollamada
-        </div>
+        <div class="placeholder"><small>Recuerdo 04</small>📷<br>Una captura o videollamada</div>
       </div>
 
       <div class="photo">
-        <div class="placeholder">
-          <small>Recuerdo 05</small>
-          📷<br>La foto mirándose a los ojos
-        </div>
+        <div class="placeholder"><small>Recuerdo 05</small>📷<br>La foto mirándose a los ojos</div>
       </div>
 
       <div class="photo">
-        <div class="placeholder">
-          <small>Recuerdo 06</small>
-          📷<br>Un recuerdo que la haga reír
-        </div>
+        <div class="placeholder"><small>Recuerdo 06</small>📷<br>Un recuerdo que la haga reír</div>
       </div>
-
     </div>
   </div>
 </section>
 
 <!-- CARTA -->
 <section id="carta" class="soft">
-
   <div class="wrap">
-
     <div class="section-head reveal">
-
       <div class="kicker">Capítulo cinco</div>
-
       <h2>Unas palabras para vos</h2>
-
       <p>Leé esto sin prisa, mi moi.</p>
-
     </div>
 
     <div class="letter-wrap reveal">
-
-      <div class="letter-title">
-        Para Ligia ♡
-      </div>
+      <div class="letter-title">Para Ligia ♡</div>
 
       <div class="letter">Mi amor,
 
@@ -1116,23 +1180,16 @@ Te elijo hoy, y quiero seguir eligiéndote en todos los días que nos esperan.
 Con todo mi cariño,
 tu amor.</div>
 
-      <div class="signature">
-        Siempre tuyo ♡
-      </div>
-
+      <div class="signature">Siempre tuyo ♡</div>
     </div>
   </div>
 </section>
 
 <!-- FINAL -->
 <section class="final">
-
   <div class="wrap reveal">
-
     <div class="kicker">Y una última cosita...</div>
-
     <h2>Mi querida Ligia</h2>
-
     <p class="big">Tangerine.</p>
 
     <p style="max-width:580px;margin:0 auto;line-height:1.9;color:#765f69">
@@ -1146,7 +1203,6 @@ tu amor.</div>
     <p style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#a96f83;margin-top:30px">
       La llama sigue encendida. ♡
     </p>
-
   </div>
 </section>
 
@@ -1157,7 +1213,107 @@ tu amor.</div>
 <!-- JAVASCRIPT -->
 <script>
 
-// Menú para dispositivos móviles
+// ==================================
+// ENTRADA, LLUVIA DE FLORES Y MÚSICA
+// ==================================
+
+const gate = document.getElementById('gate');
+const enterButton = document.getElementById('enterButton');
+const flowerRain = document.getElementById('flowerRain');
+const music = document.getElementById('musica-fondo');
+const musicToggle = document.getElementById('musicToggle');
+const record = document.getElementById('record');
+
+music.volume = 0.35;
+
+let musicStarted = false;
+
+function createFlowerRain() {
+  const flowers = ['✿', '❀', '✽', '🌸', '♡', '✧', '❁'];
+  const colors = ['#e8a9c0', '#ffffff', '#d98eaa', '#f5dce4', '#bd9656'];
+
+  // Crea 95 flores para una lluvia abundante.
+  for (let i = 0; i < 95; i++) {
+    const flower = document.createElement('span');
+
+    flower.className = 'falling-flower';
+    flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+
+    flower.style.setProperty('--left', Math.random() * 100 + '%');
+    flower.style.setProperty('--size', (14 + Math.random() * 25) + 'px');
+    flower.style.setProperty('--duration', (2.5 + Math.random() * 2.5) + 's');
+    flower.style.setProperty('--delay', (Math.random() * 1.2) + 's');
+    flower.style.setProperty('--drift', (Math.random() * 220 - 110) + 'px');
+    flower.style.setProperty('--rotation', (Math.random() * 900 - 450) + 'deg');
+    flower.style.setProperty('--flower-color', colors[Math.floor(Math.random() * colors.length)]);
+
+    flowerRain.appendChild(flower);
+  }
+}
+
+enterButton.addEventListener('click', async () => {
+  // Evita que se pulse varias veces.
+  if (enterButton.disabled) return;
+
+  enterButton.disabled = true;
+  enterButton.textContent = 'PREPARATE... ♡';
+
+  // Inicia la música aprovechando el toque de la usuaria.
+  try {
+    await music.play();
+    musicStarted = true;
+    musicToggle.textContent = 'Pausar música ♡';
+    record.classList.add('playing');
+  } catch (error) {
+    console.log('No se pudo iniciar la música:', error);
+    musicToggle.textContent = 'Reproducir música ♡';
+  }
+
+  // Comienza la lluvia de flores.
+  createFlowerRain();
+  gate.classList.add('celebrating');
+
+  // Espera a que termine la lluvia antes de revelar el sitio.
+  setTimeout(() => {
+    document.body.classList.remove('locked');
+    gate.classList.add('ending');
+
+    setTimeout(() => {
+      gate.remove();
+      flowerRain.innerHTML = '';
+    }, 1100);
+
+  }, 3500);
+});
+
+// ==================================
+// CONTROL DE LA CANCIÓN
+// ==================================
+
+musicToggle.addEventListener('click', async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicToggle.textContent = 'Pausar música ♡';
+      record.classList.add('playing');
+    } catch (error) {
+      console.log('No se pudo reproducir la canción:', error);
+    }
+  } else {
+    music.pause();
+    musicToggle.textContent = 'Reproducir música ♡';
+    record.classList.remove('playing');
+  }
+});
+
+music.addEventListener('ended', () => {
+  record.classList.remove('playing');
+});
+
+// ==================================
+// MENÚ PARA DISPOSITIVOS MÓVILES
+// ==================================
+
 const menuBtn = document.getElementById('menuBtn');
 const navlinks = document.getElementById('navlinks');
 
@@ -1171,7 +1327,10 @@ navlinks.querySelectorAll('a').forEach(a => {
   });
 });
 
-// Animaciones al desplazarse por la página
+// ==================================
+// ANIMACIONES AL DESPLAZARSE
+// ==================================
+
 const observer = new IntersectionObserver(
   entries => {
     entries.forEach(entry => {
@@ -1189,16 +1348,6 @@ document.querySelectorAll('.reveal').forEach(el => {
 });
 
 </script>
-<script>
-    const musica = document.getElementById("musica-fondo");
 
-    musica.volume = 0.35;
-
-    window.addEventListener("load", () => {
-        musica.play().catch(() => {
-            console.log("El navegador bloqueó la reproducción automática.");
-        });
-    });
-</script>
 </body>
 </html>
