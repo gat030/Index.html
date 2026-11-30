@@ -319,7 +319,7 @@ nav {
   font-size: 1.4rem;
 }
 
-/* PORTADA ORIGINAL */
+/* PORTADA */
 
 .hero {
   min-height: 100svh;
@@ -637,12 +637,16 @@ h2 {
 
 /* GALERÍA */
 
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-
-.gallery .photo { min-height: 250px; }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
 
 .gallery .photo:nth-child(2),
-.gallery .photo:nth-child(5) { transform: translateY(22px); }
+.gallery .photo:nth-child(5) {
+  transform: translateY(22px);
+}
 
 /* CARTA */
 
@@ -742,7 +746,6 @@ footer {
   .intro-grid { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr 1fr; }
   .gallery { grid-template-columns: 1fr 1fr; }
-  .gallery .photo { min-height: 190px; }
 
   .gallery .photo:nth-child(2),
   .gallery .photo:nth-child(5) { transform: none; }
@@ -753,9 +756,6 @@ footer {
 @media(max-width: 460px) {
   .cards { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: 1fr 1fr; }
-  .gallery .photo { min-height: 160px; padding: 12px; }
-  .gallery .placeholder { font-size: .8rem; }
-
   .flower-corner.left { left: -38px; top: -20px; }
   .flower-corner.right { right: -38px; bottom: -20px; }
   .orchid { transform: scale(.75); }
@@ -771,7 +771,11 @@ footer {
   }
 }
 
-/* CONTROL DEL TAMAÑO DE LAS FOTOGRAFÍAS */
+/* ==================================
+   CONTROL DE FOTOGRAFÍAS
+================================== */
+
+/* Fotografía de bienvenida */
 .photo {
   min-height: auto;
   height: auto;
@@ -786,20 +790,40 @@ footer {
   object-fit: contain;
   border-radius: 12px;
 }
-  /* FOTOGRAFÍAS DE LA GALERÍA */
+
+/* Fotografías de la galería */
 .gallery .photo {
+  height: 250px;
   min-height: 250px;
-  padding: 12px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
 }
 
 .gallery .photo img {
   display: block;
   width: 100%;
-  height: 220px;
-  object-fit: contain;
-  border-radius: 12px;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  border-radius: inherit;
   position: relative;
   z-index: 1;
+}
+
+/* Adaptación para tablets y móviles */
+@media(max-width: 720px) {
+  .gallery .photo {
+    height: 190px;
+    min-height: 190px;
+  }
+}
+
+@media(max-width: 460px) {
+  .gallery .photo {
+    height: 160px;
+    min-height: 160px;
+  }
 }
 </style>
 </head>
@@ -808,7 +832,6 @@ footer {
 
 <!-- PANTALLA DE ENTRADA -->
 <div id="gate">
-
   <div class="gate-frame"></div>
 
   <div class="flower-corner left" aria-hidden="true">
@@ -825,13 +848,11 @@ footer {
 
   <div class="gate-content">
     <div class="gate-eyebrow">Un pequeño universo hecho para vos</div>
-
     <div class="gate-title">TANGERINE</div>
-
     <div class="gate-script">Para mi mangui❤️‍🔥🌺🌸.</div>
 
     <p class="gate-description">
-       Quiero mostrarte porque siempre te digo que ustes es mi mundo entero
+      Quiero mostrarte porque siempre te digo que ustes es mi mundo entero
       asi que te permetire que entres a mi mente.
     </p>
 
@@ -856,7 +877,6 @@ footer {
 <!-- NAVEGACIÓN -->
 <nav>
   <a class="brand" href="#inicio">TANGERINE</a>
-
   <button class="menu" id="menuBtn" aria-label="Abrir menú">☰</button>
 
   <div class="navlinks" id="navlinks">
@@ -875,11 +895,9 @@ footer {
   <div class="hero-inner">
     <div class="eyebrow">Un pequeño universo hecho para vos</div>
     <h1>TANGERINE</h1>
-    <div class="hero-script">>Para mi mangui❤️‍🔥🌺🌸.</div>
+    <div class="hero-script">Para mi mangui❤️‍🔥🌺🌸.</div>
 
-    <p>
-       Bienvenida seas a lo que sucede en mi cabeza 24/7 🫶🏻
-    </p>
+    <p>Bienvenida seas a lo que sucede en mi cabeza 24/7 🫶🏻</p>
 
     <a class="cta" href="#bienvenida">
       Entrar a nuestro mundo <span>♡</span>
@@ -896,9 +914,11 @@ footer {
 
       <p>
         Hice esto para que pudieras verte con los ojos con los que yo te veo,
-        cuando te sientas insegura, cuando te sientas ansiosa, cuando algo te preocupe, cuando me sientas lejos y me extrañes
-        podras volver y ver que en mi cabeza unicamente esta usted, en cada momento lo mas especial, mi deseo y la hermosa mujer en
-        quien pienso, en los momentos que para otros no son relevantes pero para nosotros... para nosotros lo son todo ❤️‍🔥
+        cuando te sientas insegura, cuando te sientas ansiosa, cuando algo te preocupe,
+        cuando me sientas lejos y me extrañes. Podrás volver y ver que en mi cabeza
+        únicamente está usted, en cada momento lo más especial, mi deseo y la hermosa
+        mujer en quien pienso, en los momentos que para otros no son relevantes
+        pero para nosotros... para nosotros lo son todo ❤️‍🔥
       </p>
 
       <p style="margin-top:15px">
@@ -909,21 +929,24 @@ footer {
     </div>
 
     <div class="photo">
-        <small>La niña mas bella, como no amarla con esa carita UwU</small>
-<img src="poster.jpeg" alt="Un recuerdo nuestro">
+      <small>La niña mas bella, como no amarla con esa carita UwU</small>
+      <img src="poster.jpeg" alt="Un recuerdo nuestro">
     </div>
+  </div>
 </section>
 
-<!-- Nuestros recuerdos compartidos -->
+<!-- NUESTRA HISTORIA -->
 <section id="historia" class="soft">
   <div class="wrap">
     <div class="section-head reveal">
       <div class="kicker">abro hilo :3</div>
-      <h2>El comienzo de una historia que me traeria traumas pero sobretodo los mejores momentos y recuerdos</h2>
+      <h2>El comienzo de una historia que me traería traumas pero sobretodo los mejores momentos y recuerdos</h2>
 
       <p>
-        Nuestro amor comenzo como una llama ardiente y cada cosita que haciamos la avivava mas y mas al punto de sumergirnos en la dicha del romance y la pasion pero ese fuego...
-        ese fuego es el unico que deseo y soportaria toda mi vida sin importar si algun dia llegase a quemarme en el.
+        Nuestro amor comenzó como una llama ardiente y cada cosita que hacíamos
+        la avivaba más y más al punto de sumergirnos en la dicha del romance y la
+        pasión, pero ese fuego... ese fuego es el único que deseo y soportaría
+        toda mi vida sin importar si algún día llegase a quemarme en él.
       </p>
     </div>
 
@@ -931,54 +954,78 @@ footer {
       <article class="event reveal">
         <span class="dot"></span>
         <time>Amor a primera vista</time>
-        <h3>La silueta misteriosa que se volvio en algo mas que una amiga para mi</h3>
+        <h3>La silueta misteriosa que se volvió en algo más que una amiga para mí</h3>
         <p>
-          Un dia hace 5 años una mujer negrita, tan alta que me asustaba pero con unos ojos hermosos que se robaba mi atencion al instante,
-        con un pelo tan hermoso que cada vez que pasaba cerca y lo olia me sentia en un vallado de flores y sobretodo con una amabilidad y autenticidad extraordinaria
-        , se me acerco por primera vez y me hablo para pedirme una silla, y luego entre bromas y juegos terminamos siendo amigos y compañeros de mascarrillas :3, 
-          me encantaba levantarme y acercarme a ella para provocarla y que me quitara la mascarrilla porque me encantaba jugar con ella, incluso preparaba varias en mi mochila
-           por si se me rompia poder seguir jugando y reirme, lo admito, fue la primera vez que disfrute ir al colegio... despues un dia jugando atrapa ayuda me pidio ayuda 
-          para bajar de una colina y le agarre la manito mi corazon latia tan rapido que no sabia que pensar me sentia muerto de la emocion y queria besarla ahi mismo pero me gano la pena y sobretodo el miedo :c 
-          ojala lo haya notado 🥺
+          Un día hace 5 años una mujer negrita, tan alta que me asustaba pero con unos
+          ojos hermosos que se robaban mi atención al instante, con un pelo tan hermoso
+          que cada vez que pasaba cerca y lo olía me sentía en un vallado de flores y
+          sobretodo con una amabilidad y autenticidad extraordinaria, se me acercó por
+          primera vez y me habló para pedirme una silla, y luego entre bromas y juegos
+          terminamos siendo amigos y compañeros de mascarillas :3. Me encantaba
+          levantarme y acercarme a ella para provocarla y que me quitara la mascarilla
+          porque me encantaba jugar con ella, incluso preparaba varias en mi mochila
+          por si se me rompía poder seguir jugando y reírme. Lo admito, fue la primera
+          vez que disfruté ir al colegio... Después un día jugando atrapa ayuda me pidió
+          ayuda para bajar de una colina y le agarré la manito. Mi corazón latía tan
+          rápido que no sabía qué pensar, me sentía muerto de la emoción y quería
+          besarla ahí mismo, pero me ganó la pena y sobretodo el miedo :c.
+          Ojalá lo haya notado 🥺
         </p>
       </article>
 
       <article class="event reveal">
         <span class="dot"></span>
         <time>Mesiversario</time>
-        <h3>El helado que sono como plata de mielda xD</h3>
+        <h3>El helado que sonó como plata de mielda xD</h3>
         <p>
-        
-         Acepto ir conmigo a jugar plaaay!! 🥹 ay estoy tan emocionado!... Estuvo tan cerca que senti que me iba a desmayar ay me enfada ponerme modo tieso cuando se me acerca 😭 
-          despues de eso fuimos a su casa pero camino antes de llegar me agarro de la mano y me metio a una heladeria todavia sigue intentando meterme la plata al pantalon jajajaja, 
-          Como olvidar como le hecharon la culpa al perro inocente, Te juro que pense que habia sido el XD, la plata de mielda JAJAJAAJ, ay que nervios ME VOY A ARRIESGAR
-          voy a hacerme el dormido voy a dejar solo mis labios a ver si capta la indirecta 😣, mi corazon me pide que la llame, necesito hablar con ella, acabo de verla y ya necesito volver a verlaaa
+          Aceptó ir conmigo a jugar plaaay!! 🥹 ¡Ay, estoy tan emocionado!
+          ¡Estuvo tan cerca que sentí que me iba a desmayar! Ay, me enfada ponerme
+          modo tieso cuando se me acerca 😭. Después de eso fuimos a su casa, pero
+          camino antes de llegar me agarró de la mano y me metió a una heladería.
+          Todavía sigue intentando meterme la plata al pantalón jajajaja.
+          Cómo olvidar cómo le echaron la culpa al perro inocente. Te juro que pensé
+          que había sido él XD. La plata de mielda JAJAJAAJ. Ay, qué nervios.
+          Voy a hacerme el dormido, voy a dejar solo mis labios a ver si capta la
+          indirecta 😣. Mi corazón me pide que la llame, necesito hablar con ella,
+          acabo de verla y ya necesito volver a verlaaa.
         </p>
       </article>
 
       <article class="event reveal">
         <span class="dot"></span>
-        <time>Las mil noches en que te conoci</time>
+        <time>Las mil noches en que te conocí</time>
         <h3>Las charlas interminables incluso en medio de terremotos</h3>
         <p>
-          Bueño ya sali del INATEC, voy a llamarla y decirle que ya sali ay me encanta poder hablar con ella, ojala supiera lo feliz que me hace escuchar su voz tierna y dulce.
-           Ahora que lo pienso no conozco mucho de ella necesito saber mas, quiero saberlo todo, conocerla como nadie mas la conoce quiero ser yo quien responda cuando ella no pueda, 
-          que penaa como voy a decir terremoto y pegar un brinco ay dios conmigo, por lo menos la hice reir, esta vez esparare que sea ella la primera en llamarme y escribirme quiero saber... quiero saber 
-          si de verdad le importo...
+          Bueño, ya salí del INATEC, voy a llamarla y decirle que ya salí.
+          Ay, me encanta poder hablar con ella, ojalá supiera lo feliz que me hace
+          escuchar su voz tierna y dulce. Ahora que lo pienso no conozco mucho de ella,
+          necesito saber más, quiero saberlo todo, conocerla como nadie más la conoce.
+          Quiero ser yo quien responda cuando ella no pueda. Qué penaaa, cómo voy a
+          decir terremoto y pegar un brinco, ay Dios conmigo. Por lo menos la hice reír.
+          Esta vez esperaré que sea ella la primera en llamarme y escribirme.
+          Quiero saber... quiero saber si de verdad le importo...
         </p>
       </article>
 
       <article class="event reveal">
         <span class="dot"></span>
         <time>5 de abril</time>
-        <h3>La noche que no dormi</h3>
+        <h3>La noche que no dormí</h3>
         <p>
-          aun no puedo creer que no me haya llamado... voy a hacerlo yo pero me siento muy lastimado que solo yo soy siempre el que la llama 😞, hace poco me dijo 
-          que yo le... necesito saber a que se refiere, si es lo que pienso necesito saberlo necesito confesarle mis sentimientos ya no puedo ocultarlo mas... yo en verdad la amo.
-          A si que ella tambien estaba haciendo lo mismo?! :o ush otro hueso con ese perro JAJAJA bromis ;3, En verdad necesito saber que quiere decir ese tu me... EMPIEZA CON G
-           ok ok ok tranquilo todavia puede significar muchas cosas como tu me gritaste o tu me generas una deuda emocional con Hacienda todo puede pasar... LLEVA U LLEVA U REPITO LLEVA UUUU AUUUUU UNA LOBA EN EL ARMARIO
-           Sera que... sera que en verdad puedo llegar a gustarle pero porque le gustaria que de especial tengo? :c ella es tan hermosha, es graciosa, es unica, es inteligente, es LIGIA ❤️‍🔥
-           ... LE GUSTO CHINGADA MADRE TOMALA ESA BRAD PRITT YO GANE! JA!, necesito decirselo yo tambien en verdad deseo toda mi vida junto a ella y solo con ellaa estoy tan feliiiz, la amo tanto 💕❤️‍🔥😍
+          Aún no puedo creer que no me haya llamado... voy a hacerlo yo, pero me siento
+          muy lastimado porque solo yo soy siempre el que la llama 😞. Hace poco me dijo
+          que yo le... necesito saber a qué se refiere, si es lo que pienso necesito
+          saberlo, necesito confesarle mis sentimientos, ya no puedo ocultarlo más...
+          yo en verdad la amo. ¿Así que ella también estaba haciendo lo mismo?! :o
+          Ush, otro hueso con ese perro JAJAJA bromis ;3. En verdad necesito saber qué
+          quiere decir ese tu me... EMPIEZA CON G. Ok, ok, tranquilo, todavía puede
+          significar muchas cosas, como tu me gritaste o tu me generas una deuda
+          emocional con Hacienda, todo puede pasar... LLEVA U LLEVA U REPITO LLEVA UUUU
+          AUUUUU UNA LOBA EN EL ARMARIO. ¿Será que... será que en verdad puedo llegar
+          a gustarle? Pero ¿qué de especial tengo? :c. Ella es tan hermosha, es graciosa,
+          es única, es inteligente, es LIGIA ❤️‍🔥 ... LE GUSTO CHINGADA MADRE TOMALA
+          ESA BRAD PRITT YO GANÉ! JA!, necesito decírselo yo también. En verdad deseo
+          toda mi vida junto a ella y solo con ellaa. Estoy tan feliiiz, la amo tanto 💕❤️‍🔥😍
         </p>
       </article>
 
@@ -987,13 +1034,24 @@ footer {
         <time>Santana</time>
         <h3>Nuestro futuro</h3>
         <p>
-          ok, en estos dias me di cuenta, me arrepiento de nunca haberte dicho mis sentimientos desde antes pero a la vez agradezco al cielo porque me dio la oportunidad de conocer a la mujer mas especial en todo el mundo
-           no hay nadie que pueda compararse a usted, tus chistes que me hacen reir siempre, tus juegos de roblox, tu mirada coqueta, tu cuerpo tan ardiente y tu forma de besarme que me lleva al paraiso, 
-          tus patitas que me excitan tanto, tu forma tan unica de emocionarte sin pena del que diran, tu sonrisa tan bella, tus dientes perfectos, tu forma de amar, tus regalos, tu ingles que me supera por mucho, 
-          tus celos, tus historias, tus charlas nocturnas siempre estas escuchando, me traes consuelo cuando lo necesito, por mas que te sintas mal siempre tenes una sonrisa y te admiro, no hay nadie que pueda hacerte perder tu brillo 
-          ese brillo que no permite a nadie mas resaltar, a nadie mas que ustes y eso logro que nuestra miradas se toparan, cuando no habia nadie, cuando deseaba estar solo, cuando lloraba en mi habitacion, cuando deseaba la muerte, la unica persona que 
-          me escucho y no me juzgo al contrario a como podia me hacia sentir amado y me hacia reir, con quien hice por primera vez todo... enserio Ligia te amo, te amo con todo mi ser porque en este mundo 
-          no hay dos como usted, porque en esta vida nunca nadie va a ser mas bella que usted, nadie va a ser mas divertida, mas ambiente, mas tu my tangerine❤️‍🔥
+          Ok, en estos días me di cuenta, me arrepiento de nunca haberte dicho mis
+          sentimientos desde antes, pero a la vez agradezco al cielo porque me dio
+          la oportunidad de conocer a la mujer más especial en todo el mundo.
+          No hay nadie que pueda compararse a usted, tus chistes que me hacen reír
+          siempre, tus juegos de Roblox, tu mirada coqueta, tu sonrisa tan bella,
+          tus dientes perfectos, tu forma de amar, tus regalos, tu inglés que me
+          supera por mucho, tus celos, tus historias, tus charlas nocturnas, siempre
+          estás escuchando, me traés consuelo cuando lo necesito. Por más que te
+          sintás mal siempre tenés una sonrisa y te admiro. No hay nadie que pueda
+          hacerte perder tu brillo, ese brillo que no permite a nadie más resaltar,
+          a nadie más que ustes. Y eso logró que nuestras miradas se toparan,
+          cuando no había nadie, cuando deseaba estar solo, cuando atravesaba
+          momentos muy difíciles, la única persona que me escuchó y no me juzgó,
+          al contrario, como podía me hacía sentir amado y me hacía reír.
+          Con quien hice por primera vez tantas cosas... En serio, Ligia, te amo,
+          te amo con todo mi ser porque en este mundo no hay dos como usted,
+          porque en esta vida nunca nadie va a ser más bella que usted,
+          nadie va a ser más divertida, más ambiente, más tú, my tangerine ❤️‍🔥
         </p>
       </article>
     </div>
@@ -1016,9 +1074,7 @@ footer {
       <article class="memory reveal">
         <div class="emoji"></div>
         <h3>El plato infinito de spaguetti</h3>
-        <p>
-          ya se que vamos a comer todos los dias cuando nos casemos :3
-        </p>
+        <p>Ya sé qué vamos a comer todos los días cuando nos casemos :3</p>
       </article>
 
       <article class="memory reveal">
@@ -1027,7 +1083,7 @@ footer {
         <p>
           Ese caramelo alargado, arcoíris,
           medio dulce y medio salado.
-          Prometo comprarte muchos cuando nos volvamos a ver
+          Prometo comprarte muchos cuando nos volvamos a ver.
         </p>
       </article>
 
@@ -1056,26 +1112,36 @@ footer {
         <p>
           Chiquito, cafecito, ojón, travieso,
           gruñón y con una personalidad que
-          definitivamente no cabe en su tamaño pero como me espero en la puerta me cae bien :3.
+          definitivamente no cabe en su tamaño,
+          pero como me espera en la puerta me cae bien :3.
         </p>
       </article>
 
       <article class="memory reveal">
         <div class="emoji"></div>
-        <h3>Nuestro juegos</h3>
+        <h3>Nuestros juegos</h3>
         <p>
-          Doors, Vestirse para impresionar, lanzar una semilla, conecta palabras, hospital de animales, peta peta, asesinos vs policias, el de esconderse, mortal kombat, call of duty y Among Us.
-          Juegos que jamas me aburre de jugar con la mujer que mas adoro 🥰
+          Doors, Vestirse para impresionar, lanzar una semilla,
+          conecta palabras, hospital de animales, peta peta,
+          asesinos vs policías, el de esconderse, Mortal Kombat,
+          Call of Duty y Among Us. Juegos que jamás me aburre
+          jugar con la mujer que más adoro 🥰
         </p>
       </article>
 
       <article class="memory reveal">
         <div class="emoji"></div>
-        <h3>cosas tuyas</h3>
+        <h3>Cosas tuyas</h3>
         <p>
-          Aparte de tu amor por el spaguetti que a veces creo que te gusta mas que yo ush, y el caramelito de arcoiris, te encantan las orquidias, el color rosita y el dorado, 
-          tenes la linda mañita de tocarle el pelo a los demas, cuando alguien te aburre o no queres hablarle tu tono de la voz cambia, tus cejitas reflejan tus sentimientos, tu sabor favorito de helado 
-          Fantasia :3, tu amor por las novelas turkas xD (yo se que no son turkas pero asi las conozco yop :3) tu deseo de ser policia por lo que te paso de niño y muchisisismo maaas! pregunteme lo que sea de usted, es muy problable que lo sepa aunque no me la haya dicho❤️🫶🏻 
+          Aparte de tu amor por el spaguetti que a veces creo que te gusta más que yo,
+          y el caramelito de arcoiris, te encantan las orquídeas, el color rosita y
+          el dorado. Tenés la linda mañita de tocarle el pelo a los demás, cuando
+          alguien te aburre o no querés hablarle tu tono de voz cambia, tus cejitas
+          reflejan tus sentimientos, tu sabor favorito de helado Fantasía :3,
+          tu amor por las novelas turcas xD (yo sé que no son turcas pero así las
+          conozco yop :3), tu deseo de ser policía y muchisisismo más.
+          ¡Preguntame lo que sea de usted! Es muy probable que lo sepa aunque no
+          me lo hayas dicho ❤️🫶🏻
         </p>
       </article>
 
@@ -1083,7 +1149,10 @@ footer {
         <div class="emoji">💗</div>
         <h3>Una mujer de mil estilos</h3>
         <p>
-          Rosado, dorado, combinacion de ropa cute y elegante, en tu casita con pijamas bien lindas pero que algunas me provocan mucho 🤭, peinados muy trabajados y bellos, sin maquillaje porque usted nunca lo necesita pero cuando lo ocupa se ve HERMOSHA y bien perra💅🏻 .
+          Rosado, dorado, combinación de ropa cute y elegante, en tu casita con
+          pijamas bien lindas, peinados muy trabajados y bellos, sin maquillaje
+          porque usted nunca lo necesita, pero cuando lo ocupa se ve HERMOSHA
+          y bien perra 💅🏻.
         </p>
       </article>
 
@@ -1093,8 +1162,8 @@ footer {
         <p>
           Tus risas, tus gritos, tus saltitos y hasta
           esos mini golpecitos. Me encanta que sintás
-          las cosas con tanta intensidad aunque me pone triste 
-          cuando te pones malita de tanta emocion :c
+          las cosas con tanta intensidad aunque me pone triste
+          cuando te ponés malita de tanta emoción :c
         </p>
       </article>
     </div>
@@ -1150,32 +1219,31 @@ footer {
       </p>
     </div>
 
-   <div class="gallery">
+    <div class="gallery">
+      <div class="photo">
+        <img src="cine.jpeg" alt="Nuestro recuerdo en el cine">
+      </div>
 
-  <div class="photo">
-    <img src="cine.jpeg" alt="Nuestro recuerdo en el cine">
-  </div>
+      <div class="photo">
+        <img src="caja.jpeg" alt="Un regalo especial">
+      </div>
 
-  <div class="photo">
-    <img src="caja.jpeg" alt="Un regalo especial">
-  </div>
+      <div class="photo">
+        <img src="reinado.jpeg" alt="Un recuerdo de tu reinado">
+      </div>
 
-  <div class="photo">
-    <img src="reinado.jpeg" alt="Un recuerdo de tu reinado">
-  </div>
+      <div class="photo">
+        <img src="tangerine.jpeg" alt="Nuestro recuerdo Tangerine">
+      </div>
 
-  <div class="photo">
-    <img src="tangerine.jpeg" alt="Nuestro recuerdo Tangerine">
-  </div>
+      <div class="photo">
+        <img src="dibujo.jpeg" alt="Un dibujo especial">
+      </div>
 
-  <div class="photo">
-    <img src="dibujo.jpeg" alt="Un dibujo especial">
-  </div>
-
-  <div class="photo">
-    <img src="notas.jpeg" alt="Nuestras notas">
-  </div>
-</div>
+      <div class="photo">
+        <img src="notas.jpeg" alt="Nuestras notas">
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1254,13 +1322,10 @@ const record = document.getElementById('record');
 
 music.volume = 0.35;
 
-let musicStarted = false;
-
 function createFlowerRain() {
   const flowers = ['✿', '❀', '✽', '🌸', '♡', '✧', '❁'];
   const colors = ['#e8a9c0', '#ffffff', '#d98eaa', '#f5dce4', '#bd9656'];
 
-  // Crea 95 flores para una lluvia abundante.
   for (let i = 0; i < 95; i++) {
     const flower = document.createElement('span');
 
@@ -1279,16 +1344,13 @@ function createFlowerRain() {
   }
 }
 
-
 enterButton.addEventListener('click', () => {
   if (enterButton.disabled) return;
 
   enterButton.disabled = true;
   enterButton.textContent = 'PREPARATE... ♡';
 
-  // Iniciar la música sin esperar a que cargue.
   music.play().then(() => {
-    musicStarted = true;
     musicToggle.textContent = 'Pausar música ♡';
     record.classList.add('playing');
   }).catch(error => {
@@ -1296,10 +1358,8 @@ enterButton.addEventListener('click', () => {
     musicToggle.textContent = 'Reproducir música ♡';
   });
 
-  // La animación comienza inmediatamente.
   createFlowerRain();
 
-  // Después de 3.5 segundos se revela el contenido.
   setTimeout(() => {
     document.body.classList.remove('locked');
     gate.classList.add('ending');
@@ -1334,6 +1394,14 @@ musicToggle.addEventListener('click', async () => {
 
 music.addEventListener('ended', () => {
   record.classList.remove('playing');
+});
+
+music.addEventListener('pause', () => {
+  record.classList.remove('playing');
+});
+
+music.addEventListener('play', () => {
+  record.classList.add('playing');
 });
 
 // ==================================
